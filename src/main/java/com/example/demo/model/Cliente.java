@@ -3,24 +3,18 @@ package com.example.demo.model;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.persistence.*;
+import lombok.*;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 @Entity
-@Table(name="cliente")
+@Table(name = "clientes")
 public class Cliente {
-   @Id
+
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_cliente", nullable = false)
     private Integer idCliente;
@@ -40,12 +34,6 @@ public class Cliente {
     @Column(name = "condiciones_medicas", nullable = false)
     private Boolean condicionesMedicas;
 
-    @Column(name = "contacto_nombre", nullable = false, length = 255)
-    private String contactoNombre;
-
-    @Column(name = "contacto_telefono", nullable = false, length = 10)
-    private String contactoTelefono;
-
     @Column(name = "fecha_registro", nullable = false, updatable = false,
             columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime fechaRegistro;
@@ -57,13 +45,13 @@ public class Cliente {
     @Column(name = "foto_credencial", nullable = false, length = 255)
     private String fotoCredencial;
 
-    @Column(name = "id_gimnacio", nullable = false)
-    private Integer idGimnacio;
+    @Column(name = "id_gimnasio", nullable = false)
+    private Integer idGimnasio;
 
     @Column(name = "numero_verificado", nullable = false,
             columnDefinition = "BOOLEAN DEFAULT FALSE")
     private Boolean numeroVerificado;
 
-
-    
+    @OneToOne(mappedBy = "cliente", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private ContactoEmergencia contactoEmergencia;
 }
