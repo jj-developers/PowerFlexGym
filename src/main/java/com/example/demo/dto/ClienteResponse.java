@@ -16,7 +16,7 @@ public class ClienteResponse {
 
     private String nombre;
 
-    private String direccion;
+    private String colonia;
 
     private String telefono;
 

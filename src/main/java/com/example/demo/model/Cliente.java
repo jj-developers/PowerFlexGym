@@ -22,8 +22,8 @@ public class Cliente {
     @Column(name = "nombre", nullable = false, length = 255)
     private String nombre;
 
-    @Column(name = "direccion", nullable = false, length = 150)
-    private String direccion;
+    @Column(name = "colonia", nullable = false, length = 150)
+    private String colonia;
 
     @Column(name = "telefono", unique = true, length = 10)
     private String telefono;

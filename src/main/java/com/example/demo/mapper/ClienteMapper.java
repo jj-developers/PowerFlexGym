@@ -37,7 +37,7 @@ public final class ClienteMapper {
 
         return Cliente.builder()
                 .nombre(dto.getNombre())
-                .direccion(dto.getDireccion())
+                .colonia(dto.getC())
                 .telefono(dto.getTelefono())
                 .fechaNacimiento(dto.getFechaNacimiento())
                 .condicionesMedicas(dto.getCondicionesMedicas())

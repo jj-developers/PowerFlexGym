@@ -14,9 +14,9 @@ public class ClienteRequest {
     @Size(max = 255, message = "El nombre no debe exceder los 255 caracteres")
     private String nombre;
 
-    @NotBlank(message = "La dirección no puede estar vacía")
-    @Size(max = 150, message = "La dirección no debe exceder los 150 caracteres")
-    private String direccion;
+    @NotBlank(message = "La colonia no puede estar vacía")
+    @Size(max = 150, message = "La colonia no debe exceder los 150 caracteres")
+    private String colonia;
 
     @Pattern(regexp = "\\d{10}", message = "El teléfono debe tener exactamente 10 dígitos")
     private String telefono;

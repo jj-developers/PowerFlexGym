@@ -22,7 +22,7 @@ public class ContactoEmergencia {
     @Column(name = "telefono_contacto", nullable = false, length = 10)
     private String telefonoContacto;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_cliente", nullable = false, unique = true)
     private Cliente cliente;
 }
